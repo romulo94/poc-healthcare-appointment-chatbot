@@ -1,7 +1,8 @@
 """Routing logic for graph transitions"""
 
-from graph.models import ChatbotState
 from langgraph.graph import END
+
+from graph.models import ChatbotState
 
 
 def route_from_introduction(state: ChatbotState) -> str:

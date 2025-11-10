@@ -6,15 +6,16 @@ Simple FastAPI wrapper around the LangGraph healthcare chatbot.
 Provides /chat endpoint and serves the frontend.
 """
 
+import uuid
+from typing import Optional
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
+from langchain_core.messages import HumanMessage
 from pydantic import BaseModel
-from typing import Optional
-import uuid
 
 from graph.builder import create_healthcare_chatbot
-from langchain_core.messages import HumanMessage
 
 # =============================================================================
 # SCHEMAS

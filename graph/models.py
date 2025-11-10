@@ -1,10 +1,10 @@
 """Data models and state definitions"""
 
-from typing import TypedDict, Annotated, Optional
-from pydantic import BaseModel, field_validator, Field
+from typing import Annotated, Optional, TypedDict
+
 from langchain_core.messages import BaseMessage
 from langgraph.graph.message import add_messages
-from datetime import datetime
+from pydantic import BaseModel, Field, field_validator
 
 
 class UserData(BaseModel):
@@ -12,8 +12,9 @@ class UserData(BaseModel):
 
     full_name: str
     phone_number: str
-    date_of_birth: str = Field(description="Normalize the user's date of birth to the format YYYY-MM-DD")
-
+    date_of_birth: str = Field(
+        description="Normalize the user's date of birth to the format YYYY-MM-DD"
+    )
 
     @field_validator("phone_number")
     def format_phone(cls, v):
