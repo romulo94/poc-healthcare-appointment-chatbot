@@ -1,6 +1,7 @@
 """LangChain tools for patient and appointment operations"""
 
 from langchain_core.tools import tool
+
 from app.database import DB_CONN
 
 
